@@ -9,7 +9,7 @@ export interface AuthenticateInterface {
 }
 
 const initialState: AuthenticateInterface = {
-    isAuthenticated: false,
+    isAuthenticated: true,
     isLogin: false,
 }
 

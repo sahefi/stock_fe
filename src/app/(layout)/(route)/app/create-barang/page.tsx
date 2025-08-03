@@ -1,4 +1,6 @@
 "use client"
+import { useAppDispatch } from '@/app/redux/hook'
+import { addBarang, setBarangList } from '@/app/redux/slices/barangSlice'
 import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 //import { setBarangTerakhir } from '@/store/barangSlice'
@@ -6,7 +8,7 @@ import { useDispatch } from 'react-redux'
 
 
 export default function CreateBarangPage() {
-
+    const dispatch = useAppDispatch()
     const [form, setForm] = useState({
         nama: '',
         kategori: '',
@@ -31,10 +33,10 @@ export default function CreateBarangPage() {
                 credentials: "include",
             })
             const data = await res.json()
-            // validasi
-           // dispatch(setBarangTerakhir(data))
-            
-            //setForm({ nama: '', kategori: '', stok: '', satuan: '' })
+
+            dispatch(addBarang(data))
+
+            setForm({ nama: '', kategori: '', stok: '', satuan: '' })
         } catch (err) {
             alert('Gagal menambahkan barang')
         } finally {

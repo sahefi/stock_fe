@@ -17,7 +17,7 @@ function InnerLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAuthenticated = useAppSelector((state) => state.authenticate.isAuthenticated);
   const isLogin = useAppSelector((state) => state.authenticate.isLogin);
-  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [checkingAuth, setCheckingAuth] = useState(false);
   useEffect(() => {
     if (!isAuthenticated && !isLogin) {
       const checkAuth = async () => {

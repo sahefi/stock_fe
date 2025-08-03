@@ -6,8 +6,9 @@ import SearchIcon from '@/app/components/icons/search'
 import BarangTitle from '@/app/components/titles/barang'
 import { useAppSelector } from '@/app/redux/hook'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
- 
+
 
 export default function BarangPage() {
   const [searchText, setSearchText] = useState("")
@@ -18,12 +19,12 @@ export default function BarangPage() {
 
   const filteredList = searchText
     ? barangList.filter((barang) =>
-        barang.nama.toLowerCase().includes(searchText.toLowerCase())
-      )
+      barang.nama.toLowerCase().includes(searchText.toLowerCase())
+    )
     : []
 
   const isSearching = searchText.trim().length > 0
-
+  const router = useRouter()
   return (
     <div className='pb-10'>
       {/* Header */}
@@ -64,7 +65,7 @@ export default function BarangPage() {
                       Stok: {barang.stok}
                     </p>
                   </div>
-                  <button className="transition-all active:scale-95 w-[20px]">
+                 <button onClick={() => router.push(`/app/edit-barang/${barang.id}`)} className="transition-all active:scale-95 w-[20px]">
                     <PenIcon />
                   </button>
                 </div>
@@ -76,7 +77,7 @@ export default function BarangPage() {
         </div>
       ) : (
         <>
-          
+
 
           {/* List Section */}
           <div className='mt-[15px]'>
@@ -95,7 +96,7 @@ export default function BarangPage() {
                       Stok: {barang.stok}
                     </p>
                   </div>
-                  <button className="transition-all active:scale-95 w-[20px]">
+                  <button onClick={() => router.push(`/app/edit-barang/${barang.id}`)} className="transition-all active:scale-95 w-[20px]">
                     <PenIcon />
                   </button>
                 </div>

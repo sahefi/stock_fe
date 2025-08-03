@@ -8,6 +8,7 @@ import CircularAddIcon from '../../../components/icons/circular-add'
 import Link from 'next/link'
 import PenIcon from '../../../components/icons/pen'
 import { useAppSelector } from '../../../redux/hook'
+import { useRouter } from 'next/navigation'
 
 export default function MainPage() {
   const [searchText, setSearchText] = useState("")
@@ -23,7 +24,7 @@ export default function MainPage() {
     : []
 
   const isSearching = searchText.trim().length > 0
-
+  const router = useRouter()
   return (
     <div className='pb-10'>
       {/* Header */}
@@ -64,7 +65,7 @@ export default function MainPage() {
                       Stok: {barang.stok}
                     </p>
                   </div>
-                  <button className="transition-all active:scale-95 w-[20px]">
+                  <button onClick={() => router.push(`/app/edit-barang/${barang.id}`)} className="transition-all active:scale-95 w-[20px]">
                     <PenIcon />
                   </button>
                 </div>
@@ -118,7 +119,7 @@ export default function MainPage() {
                       Stok: {barang.stok}
                     </p>
                   </div>
-                  <button className="transition-all active:scale-95 w-[20px]">
+                  <button onClick={() => router.push(`/app/edit-barang/${barang.id}`)} className="transition-all active:scale-95 w-[20px]">
                     <PenIcon />
                   </button>
                 </div>

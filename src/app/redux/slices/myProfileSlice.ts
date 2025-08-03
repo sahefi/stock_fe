@@ -4,6 +4,8 @@ interface UserProfile {
   id: string;
   user_name: string;
   email: string;
+  login_count: number;
+  last_login: string;
   role: string;
   created_at: string;
   updated_at: string;
@@ -23,8 +25,12 @@ const myProfileSlice = createSlice({
   initialState,
   reducers: {
     setMyProfile: (state, action: PayloadAction<UserProfile>) => {
-      state.data = action.payload;
+      state.data = {
+        ...action.payload,
+        last_login: new Date().toISOString(),  
+      }
     },
+
     updateMyProfile: (state, action: PayloadAction<Partial<UserProfile>>) => {
       if (state.data) {
         state.data = { ...state.data, ...action.payload };

@@ -7,6 +7,7 @@ import { useAppSelector } from '@/app/redux/hook'
 import { generateChartData } from '@/app/utils/generateChartData'
 import { generateChartFromTransaksi } from '@/app/utils/generateChartFromTransaksi'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 
 
@@ -15,11 +16,19 @@ export default function ChartPage() {
   const [mode, setMode] = useState<'9' | '30'>('9')
 
   const transaksiList = useAppSelector((state) => state.transaksi.list)
+  const totalPenjualan = transaksiList.reduce((total, item) => {
+    return total + item.total_harga;
+  }, 0);
+  const transaksiUnik = new Set<string>();
+  transaksiList.forEach(item => transaksiUnik.add(item.transaksi_id));
+  const transaksiBerhasil = transaksiUnik.size;
   const data = generateChartFromTransaksi(transaksiList, mode === '9' ? 9 : 30)
 
   const laporanList = useAppSelector((state) => state.laporan.list)
 
   const totalLaporan = laporanList?.length || 0
+
+  const router = useRouter()
   return (
     <div className="pb-10">
       <div className='flex flex-row justify-between items-center'>
@@ -55,7 +64,7 @@ export default function ChartPage() {
             <p className='text-[16px] font-semibold text-white'>Total Penjualan</p>
           </div>
           <div className='flex flex-col h-[100px] justify-center items-center'>
-            <div className='text-[28px] font-bold text-[#2E5FFF]'>1</div>
+            <div className='text-[28px] font-bold text-[#2E5FFF]'>{totalPenjualan}</div>
             <div className='text-[20px] font-bold text-[#2E5FFF]'>Barang</div>
           </div>
         </div>
@@ -64,7 +73,7 @@ export default function ChartPage() {
             <p className='text-[16px] font-semibold text-white'>Transaksi Berhasil</p>
           </div>
           <div className='flex flex-col h-[100px] justify-center items-center'>
-            <div className='text-[28px] font-bold text-[#2E5FFF]'>1</div>
+            <div className='text-[28px] font-bold text-[#2E5FFF]'>{transaksiBerhasil}</div>
             <div className='text-[20px] font-bold text-[#2E5FFF]'>Barang</div>
           </div>
         </div>
@@ -91,7 +100,7 @@ export default function ChartPage() {
                   {laporan.jenis_transaksi}
                 </p>
               </div>
-              <button className="transition-all active:scale-95 w-[20px]">
+              <button  onClick={() => router.push(`/app/edit-laporan/${laporan.id}`)} className="transition-all active:scale-95 w-[20px]">
                 <PenIcon />
               </button>
 
